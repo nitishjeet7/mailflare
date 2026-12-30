@@ -135,7 +135,7 @@ Steps:
 4. Add a domain from the same Cloudflare account.
 5. Create your first mailbox and send it a test message.
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/coworkinc/mailflare)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/nitishjeet7/mailflare)
 
 Details: [Cloudflare guide](docs/deploy-cloudflare.md). Problems: [troubleshooting](docs/troubleshooting.md).
 

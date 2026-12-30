@@ -24,7 +24,7 @@ Copy .dev.vars.example to the ignored .dev.vars for local development, then ente
 
 **Publish the fork and deploy**
 
-The prepared public fork is https://github.com/nitishjeet7/mailflare on branch community-multiuser. Use that branch as the source for Cloudflare Workers Builds. If creating another fork, apply mailflare-multiuser.patch to the pinned base or upload this source snapshot, retaining notices, and disable the deploy-update.yml workflow in GitHub Actions settings. Do not click the upstream deployment button, which points to the unmodified upstream repository.
+The prepared public fork is https://github.com/nitishjeet7/mailflare on branch community-multiuser. Use that branch as the source for Cloudflare Workers Builds. If creating another fork, apply mailflare-multiuser.patch to the pinned base or upload this source snapshot, retaining notices, and disable the deploy-update.yml workflow in GitHub Actions settings. The README deployment button in this fork points to nitishjeet7/mailflare. If using an upstream README or deploy guide, check its button URL to avoid deploying the unmodified upstream repository.
 
 Keep the Worker name mailflare. Its service binding and CF_EMAIL_WORKER_NAME must match. Use wrangler.jsonc as the starting configuration. Provision its D1 database, private R2 bucket, queues including dead-letter queue, and other declared bindings using Cloudflare onboarding or Wrangler. The included configuration contains resource names, not credentials or a database ID for your account. Verify binding provisioning and your account plan before deployment.
 
