@@ -31,15 +31,15 @@ Keep the Worker name mailflare. Its service binding and CF_EMAIL_WORKER_NAME mus
 In Cloudflare Workers settings set these runtime variables.
 
 ```env
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=587
-SMTP_SECURITY=starttls
-SMTP_USER=youraccount@gmail.com
+SMTP_HOST=smtp-relay.brevo.com
+SMTP_PORT=465
+SMTP_SECURITY=tls
+SMTP_USER=your_brevo_smtp_login
 CF_EMAIL_WORKER_NAME=mailflare
 APP_URL=https://mail.yourdomain.com
 ```
 
-Replace the example addresses with your real addresses. Store SMTP_PASSWORD as a Worker secret containing a Gmail App Password, not your normal Google password. Store CF_TOKEN as a Worker secret, limited to the zones you use and the runtime permissions in docs/deploy-cloudflare.md. Gmail App Passwords require Google two-step verification and may be unavailable under some account policies. Do not send credentials in chat.
+Replace the example addresses with your real addresses. Store SMTP_PASSWORD as a Worker secret containing a Brevo SMTP key. Copy SMTP_USER from Brevo Settings > SMTP & API > SMTP. An SMTP key is different from a Brevo API key or account password. Store CF_TOKEN as a Worker secret, limited to the zones you use and the runtime permissions in docs/deploy-cloudflare.md. Activate transactional sending in Brevo if required and verify your sender/domain. Add the authentication records Brevo provides, including DKIM and an appropriate DMARC policy. Preserve the Cloudflare receiving MX records and avoid duplicate SPF records. Do not send credentials in chat.
 
 If you use saved individual SMTP accounts or Send As, set MAILFLARE_ENCRYPTION_KEY as a stable Worker secret as well. The global SMTP connector shown above reads SMTP_HOST/PORT/SECURITY/USER/PASSWORD; SMTP_URL is intended for other runtime paths and is not used here.
 
@@ -47,21 +47,21 @@ For command-line deployment, sign in with npx wrangler login, provision the reso
 
 **Finish onboarding**
 
-Open /setup and initialize the database, primary administrator and domain. Keep receiving on Cloudflare. Select SMTP as the domain sending provider in Admin > Domains. Avoid selecting Cloudflare Email Sending for this Gmail setup. Add the other users through Admin > Accounts and assign their personal mailboxes. Review who has administrator and account-management privileges.
+Open /setup and initialize the database, primary administrator and domain. Keep receiving on Cloudflare. Select SMTP as the domain sending provider in Admin > Domains. Avoid selecting Cloudflare Email Sending for this Brevo setup. Add the other users through Admin > Accounts and assign their personal mailboxes. Review who has administrator and account-management privileges.
 
 Changing Cloudflare routing from forwarding into Gmail to a Worker changes where new mail arrives. Retain the old configuration until test messages arrive correctly and a deliberate cutover is ready. Existing Gmail messages are not imported automatically.
 
-A single global Gmail login is shared outbound transport for every user. Each custom From address must be accepted by that Gmail account, for example through verified Gmail Send mail as aliases. Mailflare's account permissions do not make Gmail authorize arbitrary From addresses. Google may reject or rewrite an address, and receiving providers may show the Gmail address or flag authentication alignment. Separate mailbox logins in Mailflare do not create separate Google accounts or independent sending quotas. All users consume the same Gmail sending allowance. If each person needs a separate Gmail sender credential, configure individual SMTP accounts where supported and test them separately.
+One global Brevo SMTP credential is shared outbound transport for every user. Use only sender addresses accepted by your Brevo account and authenticated domain. Creating a Mailflare account does not automatically verify its From address with Brevo. The Brevo Free plan currently includes 300 email sends per day shared across the account, including marketing and transactional traffic; unused sends do not roll over. A message to multiple recipients can consume multiple sends, and system messages also use the quota. For example, five users each sending to 20 recipients daily consume about 100 sends before system mail. This is a sending budget example, not a concurrency benchmark. Review https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan and https://developers.brevo.com/docs/smtp-relay-integration before deployment. These docs describe Brevo marketing and transactional email; confirm Brevo accepts the conversational mailbox traffic you intend to send.
 
 **Verify before moving real mail**
 
 Create two ordinary users with separate personal mailboxes. Verify both can sign in, receive mail and send a message to an external address. Check that each sees only their assigned mailbox and that an ordinary user cannot open Accounts administration. Inspect the received message's From, Reply-To, SPF, DKIM and DMARC results. Confirm replies return through Cloudflare to the intended Mailflare inbox. Test attachment handling and database plus R2 recovery.
 
-Gmail SMTP acceptance, Cloudflare account provisioning and end-to-end delivery have not been tested with your credentials. No live infrastructure was deployed and no emails were sent while preparing this fork.
+Brevo SMTP acceptance, Cloudflare account provisioning and end-to-end delivery have not been tested with your credentials. No live infrastructure was deployed and no emails were sent while preparing this fork.
 
 **Costs and capacity**
 
-The fork removes paid account-seat requirements for account management. Domain registration remains separate. Cloudflare Workers, D1, R2, queues and any optional services have quotas or charges. Gmail has account sending limits and abuse controls. No fixed number of simultaneous active users is promised. Monitor actual usage before expanding beyond a small group.
+The fork removes paid account-seat requirements for account management. Domain registration remains separate. Cloudflare Workers, D1, R2, queues and any optional services have quotas or charges. Brevo has account sending limits, activation requirements and abuse controls. No fixed number of simultaneous active users is promised. Monitor actual usage before expanding beyond a small group.
 
 **Verification commands**
 

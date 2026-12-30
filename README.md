@@ -3,7 +3,7 @@
 
 # Mailflare
 
-This community fork enables administrator-managed user accounts without paid account seats and includes SMTP sending in the default build. See [the fork setup guide](FORK-SETUP.md) for Cloudflare receiving, Gmail SMTP, verification and hosting limits. Shared inbox and other commercial entitlements are unchanged.
+This community fork enables administrator-managed user accounts without paid account seats and includes SMTP sending in the default build. See [the fork setup guide](FORK-SETUP.md) for Cloudflare receiving, Brevo SMTP, verification and hosting limits. Shared inbox and other commercial entitlements are unchanged.
 
 _(previously hieunc229/mailflare)_
 
