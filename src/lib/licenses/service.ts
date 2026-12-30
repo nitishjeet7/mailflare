@@ -56,17 +56,18 @@ export async function getLicenseStatus(env: CloudflareEnv): Promise<LicenseStatu
 export async function getLicenseEntitlements(env: CloudflareEnv): Promise<LicenseEntitlements> {
 	try {
 		const status = await getLicenseStatus(env);
-		// Pro and Team add accounts up to their seat limit; Business is unlimited. Team and Business also unlock shared mailboxes.
+		// This MIT fork provides account management without a paid seat limit.
+		// Administrator permissions and mailbox access are still enforced by callers.
 		return {
 			plan: status.plan,
 			canCustomizeBranding: status.active,
-			canManageAccounts: status.active,
+			canManageAccounts: true,
 			canShareMailboxes: status.active && (status.plan === "team" || status.plan === "business"),
-			accountSeatLimit: status.seatLimit,
+			accountSeatLimit: null,
 			canForwardEmail: status.active,
 		};
 	} catch {
-		return { plan: "community", canCustomizeBranding: false, canManageAccounts: false, canShareMailboxes: false, accountSeatLimit: 0, canForwardEmail: false };
+		return { plan: "community", canCustomizeBranding: false, canManageAccounts: true, canShareMailboxes: false, accountSeatLimit: null, canForwardEmail: false };
 	}
 }
 

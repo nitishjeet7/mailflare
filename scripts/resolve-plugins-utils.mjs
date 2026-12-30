@@ -92,6 +92,7 @@ export const DEFAULT_CONFIG = {
 		"db-postgres": "1.0.2",
 		"db-postgres-js": "1.0.2",
 		"email-cloudflare": "1.0.2",
+		"email-smtp": "1.0.2",
 		"email-notes": "1.0.0",
 		"email-spamml": "0.2.1",
 		"email-unified-inbox": "1.0.2",

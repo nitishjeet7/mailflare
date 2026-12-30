@@ -3,6 +3,8 @@
 
 # Mailflare
 
+This community fork enables administrator-managed user accounts without paid account seats and includes SMTP sending in the default build. See [the fork setup guide](FORK-SETUP.md) for Cloudflare receiving, Gmail SMTP, verification and hosting limits. Shared inbox and other commercial entitlements are unchanged.
+
 _(previously hieunc229/mailflare)_
 
 Mailflare is a self-hosted alternative to Google Workspace, deploy to Cloudflare, Vercel or Docker. Comes with apps like **Email** with custom domains, **Calendar, Drive, Booking, Calls** with **built-in AI agents**. Or use [skills](#skills) to create your own apps and features

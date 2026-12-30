@@ -54,3 +54,11 @@ CF_TOKEN=your_api_token_with_zone_email_permissions
 # COWORKINC_OIDC_LABEL=SSO
 # COWORKINC_OIDC_REQUIRED_CLAIMS=
 # COWORKINC_PASSWORD_LOGIN=
+
+# Gmail SMTP for this fork. Use an App Password with Google two-step verification.
+# Store SMTP_PASSWORD as a Worker secret in production.
+# SMTP_HOST=smtp.gmail.com
+# SMTP_PORT=587
+# SMTP_SECURITY=starttls
+# SMTP_USER=youraccount@gmail.com
+# SMTP_PASSWORD=
